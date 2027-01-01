@@ -1,28 +1,31 @@
 import { defineConfig, fontProviders } from 'astro/config';
-import site from './src/config/site';
+
+// Addresses from the previous site. They stay alive because other pages link to them.
+const oldProjects = [
+  'activity-scheduler', 'alfa-pos', 'asset-management', 'cluster-residence',
+  'facility-reservation', 'handovers-and-filing', 'idm-schedule-generator',
+  'inventory-eureka', 'inventory-jr', 'monogram-ai', 'pesawaran-tax-checker',
+  'wedding-invitation',
+];
 
 export default defineConfig({
-  site: site.url,
-  trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  site: 'https://aldes.dev',
+  redirects: Object.fromEntries(oldProjects.map((slug) => [`/work/${slug}`, '/#earlier'])),
   fonts: [
     {
-      provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--font-sans',
-      weights: [400, 500],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['Helvetica Neue', 'Helvetica', 'Arial', 'system-ui', 'sans-serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'IBM Plex Mono',
-      cssVariable: '--font-mono',
-      weights: [400, 500],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['ui-monospace', 'monospace'],
+      provider: fontProviders.local(),
+      name: 'Funnel',
+      cssVariable: '--font-funnel',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/funnel-display-latin-wght-normal.woff2'],
+            weight: '300 800',
+            style: 'normal',
+          },
+        ],
+      },
     },
   ],
 });

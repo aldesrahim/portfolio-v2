@@ -1,194 +1,114 @@
 ---
-import Sheet from '../layouts/Sheet.astro';
-import Rail from '../components/Rail.astro';
-import SectionHead from '../components/SectionHead.astro';
-import WorkEntry from '../components/WorkEntry.astro';
-import OssCard from '../components/OssCard.astro';
-import site from '../config/site';
-import { getSplitProjects } from '../lib/projects';
-import { getCounts, fill } from '../lib/tokens';
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import cashier from '../assets/raga-kasir.webp';
+import member from '../assets/member-home-1170.webp';
+import staff from '../assets/today-1440.webp';
 
-const { featured, rest } = await getSplitProjects();
-const counts = await getCounts();
-const s = site.sections;
+const earlier = [
+  ['Payment gateway platform', 'Customers pay by bank transfer, 2023'],
+  ['Customer and warranty system', 'With reward points, for a consumer brand, 2023'],
+  ['Shipment tracking', 'And a dashboard for the managers, for a logistics company, 2024'],
+  ['Local tax collection', 'For a regency government, 2021'],
+  ['Asset tracking', 'Government assets, each with a tag to scan, 2020'],
+  ['Facility booking', 'Public facilities of a local government, 2020'],
+  ['Inventory system', 'For a state-owned insurance company, 2020'],
+  ['Point of sale', 'Stock and sales for a retail client, 2020'],
+];
 
-/**
- * Even columns for however many groups or cards the config carries. The last
- * cell takes any remainder so the row always closes on the frame's right edge.
- */
-function spans(count: number): string[] {
-  const base = Math.max(2, Math.floor(12 / Math.max(count, 1)));
-  const last = Math.max(base, 12 - base * (count - 1));
-  return Array.from({ length: count }, (_, i) => `c${i === count - 1 ? last : base}`);
-}
-const stackSpans = spans(site.stack.length);
-const ossSpans = spans(site.oss.length);
+const openSource = [
+  ['filament-compass-pkg', 'Filament v5 documentation, written for AI coding tools'],
+  ['laravel-timezone-indonesia', 'Finds the Indonesian timezone of a coordinate, offline'],
+  ['wilayah-indonesia', 'Provinces, cities, districts and villages as JSON'],
+  ['localdev', 'My local development setup on Docker'],
+];
 
-/** The index reads down the left column first, then the right. */
-const half = Math.ceil(rest.length / 2);
-const indexColumns = [rest.slice(0, half), rest.slice(half)].filter((col) => col.length > 0);
-
-const mailto = site.contact.email.replace('{split}', '<br>');
+// Drawings: 20 units of stock with 12 sold, and 60 people for 12 places.
+const units = [...Array(20).keys()];
+const people = [...Array(60).keys()];
+const served = new Set([2, 7, 11, 16, 20, 25, 31, 34, 41, 46, 50, 57]);
 ---
 
-<Sheet title={site.title}>
-  <!-- 01 — Name -->
-  <section class="row hero">
-    <Rail num={s.name.num} label={s.name.label} />
-    <div class="cell c5 hero-name">
-      <h1 set:html={site.hero.heading} />
-    </div>
-    <div class="cell c4 hero-meta">
-      <dl class="meta">
-        {
-          site.hero.meta.map((row) => (
-            <>
-              <dt>{row.term}</dt>
-              <dd>
-                {row.accent && <span class="dot" />}
-                {fill(row.value, counts)}
-              </dd>
-            </>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
+<Page
+  title="Ahmad Al Desrahim, backend engineer"
+  description="Ahmad Al Desrahim is a backend engineer in Depok, Indonesia. He builds what works behind the screen: bookkeeping, payroll, stock and approvals."
+>
+<section class="hero wrap">
+<h1>I build the part of software you don’t see.</h1>
+<p class="lead">People call me Al. I’m a backend engineer in Depok, Indonesia. For seven years I have worked on what happens after someone taps a button: the bookkeeping, the stock, the payroll, and who is allowed to do what.</p>
+</section>
 
-  <!-- 02 — Brief -->
-  <section class="row brief">
-    <Rail num={s.brief.num} label={s.brief.label} />
-    <div class="cell c6">
-      <p class="lede">{site.brief.lede}</p>
-      <p class="sub">{site.brief.sub}</p>
-    </div>
-    <div class="cell c3">
-      <ul class="mono facts">
-        {
-          site.brief.facts.map((fact) => (
-            <li>
-              <span>{fact.label}</span>
-              <b>{fill(fact.value, counts)}</b>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+<section class="wrap" id="work" aria-labelledby="h-raga">
+<div class="compare" id="compare">
+<Image src={cashier} widths={[680, 1136, 1600, 2360]} sizes="(max-width: 44rem) 680px, (max-width: 78rem) 92vw, 1136px" loading="eager" fetchpriority="high" alt="What you see: the Ragamusaha cashier screen, with a menu of noodle dishes and an order for table 1 that comes to 43.000 rupiah." />
+<div class="behind"><p class="cap">Saved on the tablet first</p>
+<ol><li><span>1041</span>Open table 1<b>sent</b></li><li><span>1042</span>Add 1 mie ayam bakso<b>sent</b></li><li><span>1043</span>Add 2 es teh<b>sent</b></li><li class="wait"><span>1044</span>Add 1 pangsit goreng<b>waiting</b></li><li class="wait"><span>1045</span>Send to kitchen<b>waiting</b></li></ol>
+<p class="net">No internet. Trying again in 20 seconds.</p></div>
+<input type="range" id="slide" min="0" max="100" value="52" aria-label="Slide between the screen and what happens behind it" hidden>
+</div>
+<p class="note">Slide it. Left is the real screen with sample data. Right is a drawing of what the app does at that moment.</p>
+<div class="own"><h2 id="h-raga">Ragamusaha</h2><div><p class="lead">A till for food and drink sellers that keeps selling when the internet is down.</p><p>Every tap is saved on the device first and sent when the connection is back. The same sale is never counted twice. Anyone can try it without an account.</p><p><a href="https://ragamusaha.id">Try ragamusaha.id</a></p></div></div>
+</section>
 
-  <!-- 03 — Tech stack -->
-  {
-    site.showStack && site.stack.length > 0 && (
-      <>
-        <SectionHead
-          id="stack"
-          num={s.stack.num}
-          label={s.stack.label}
-          heading={s.stack.heading!}
-        />
-        <section class="row stack">
-          {site.stack.map((group, i) => (
-            <div class:list={['cell', stackSpans[i], 'stack-group']}>
-              <h4 class="mono">{group.title}</h4>
-              <ul class="mono list">
-                {group.items.map((item) => (
-                  <li>
-                    {item.name}
-                    {item.note && <i>{item.note}</i>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-      </>
-    )
-  }
+<section class="klub" aria-labelledby="h-klub"><div class="wrap">
+<div class="pics"><Image src={staff} widths={[480, 800, 1440]} sizes="(max-width: 60rem) 92vw, 660px" alt="Klubfit staff home screen: things that need an answer today, the class schedule and the latest visits. Sample data." /><Image class="phone" src={member} widths={[170, 340, 510]} sizes="(max-width: 60rem) 23vw, 165px" alt="The Klubfit member app on a phone, with sample data." /></div>
+<div class="text"><h2 id="h-klub">Klubfit</h2><p class="lead">An app to run a gym, with one location or more.</p><p>Staff, trainers and members each get their own screens, made for what they do. Every gym’s data is kept apart from the others.</p>{/* Change this line after the opening on 11 January 2027. */}
+<p>In trial now. It opens to the public on 11&nbsp;January&nbsp;2027.</p><p><a href="https://klubfit.id">See klubfit.id</a></p></div>
+</div></section>
 
-  <!-- 04 — Work -->
-  <SectionHead
-    id="work"
-    num={s.work.num}
-    label={s.work.label}
-    heading={s.work.heading!}
-    note={fill(s.work.note!, counts)}
-  />
-  {featured.map((project, i) => <WorkEntry project={project} number={i + 1} />)}
+<section class="unseen" aria-labelledby="h-unseen"><div class="wrap">
+<div class="intro"><h2 id="h-unseen">Work without a screenshot</h2><p class="lead">Most of my work for companies is private, so here are drawings instead of screens. The figures in them are examples.</p></div>
 
-  <!-- 04b — Other work -->
-  {
-    rest.length > 0 && (
-      <>
-        <SectionHead
-          id="built"
-          num={s.other.num}
-          label={s.other.label}
-          heading={fill(s.other.heading!, counts)}
-          small
-        />
-        <section class="row otherwork">
-          {indexColumns.map((column) => (
-            <div class:list={['cell', indexColumns.length === 1 ? 'c12' : 'c6', 'index-col']}>
-              <ol class="index mono">
-                {column.map((project) => (
-                  <li>
-                    <span class="ix-y">{project.data.year}</span>
-                    <span class="ix-n">
-                      <a href={project.url}>{project.data.title}</a>
-                    </span>
-                    <span class="ix-t">{project.data.stack.join(' · ')}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </section>
-      </>
-    )
-  }
+<article class="ledger"><div class="art" aria-hidden="true"><table><tr><th>Refund to a customer</th><th>Debit</th><th>Credit</th></tr><tr><td>Customer’s deposit</td><td>1,200</td><td></td></tr><tr><td>Tax</td><td>120</td><td></td></tr><tr><td>Cash</td><td></td><td>1,320</td></tr><tr class="sum"><td>Always equal</td><td>1,320</td><td>1,320</td></tr></table></div>
+<div><h3>Books that always balance</h3><p>The money side of a system that a company runs on. Sales, refunds and vouchers are all recorded by the same rules, so the numbers match.</p><p>I also rebuilt more than 25 reports from the old system, and checked them against the client’s own files.</p><p class="meta">Private sector, remote</p></div></article>
 
-  <!-- 05 — Open source -->
-  {
-    site.oss.length > 0 && (
-      <>
-        <SectionHead
-          id="oss"
-          num={s.oss.num}
-          label={s.oss.label}
-          heading={s.oss.heading!}
-          note={s.oss.note}
-          headingSpan="c4"
-          noteSpan="c5"
-        />
-        <section class="row repos">
-          {site.oss.map((entry, i) => (
-            <OssCard entry={entry} span={ossSpans[i]} />
-          ))}
-        </section>
-      </>
-    )
-  }
+<article class="chain"><div class="art" aria-hidden="true"><ol><li class="done">Staff asks for two days off</li><li class="done">Supervisor agrees</li><li class="done">HR checks the balance</li><li>Payroll counts it this month</li></ol></div>
+<div><h3>From a day off to payday</h3><p>Attendance, shifts, time off, approvals and payroll for a retail chain with many branches, all in one place.</p><p class="meta">Private sector, remote</p></div></article>
 
-  <!-- 06 — Contact -->
-  <section class="row contact" id="contact">
-    <Rail num={s.contact.num} label={s.contact.label} />
-    <div class="cell c5">
-      <a class="mailto" href={site.contact.emailHref} set:html={mailto} />
-    </div>
-    <div class="cell c4">
-      <ul class="mono channels">
-        {
-          site.contact.channels.map((channel) => (
-            <li>
-              <span>{channel.label}</span>
-              <a href={channel.href} target={channel.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                {channel.target}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mono note tight">{site.contact.note}</p>
-    </div>
-  </section>
-</Sheet>
+<article class="cost"><div class="art" aria-hidden="true"><p>Bought 10 at 100, then 10 at 120. Sold 12.</p><div class="way"><span>Oldest stock first</span><b>1,240</b><div class="bars">{units.map((n) => <i class:list={[n < 10 ? "a" : "b", { sold: n < 12 }]} />)}</div></div><div class="way"><span>Average price</span><b>1,320</b><div class="bars">{units.map((n) => <i class:list={["avg", { sold: n < 12 }]} />)}</div></div></div>
+<div><h3>What did that sale really cost?</h3><p>An online bookkeeping app used by many companies, each with its own data. I worked on the accounting, and on the hardest part: stock. When prices change, the cost of what you sold depends on how you count it. The app has to get it right either way.</p><p>I also made slow parts faster, and put the code in order so the whole team could work the same way.</p><p class="meta">Private sector, 2022 to 2025</p></div></article>
+
+<article class="rush"><div><h3>Ticket sales that survive a rush</h3><p>For sales where everyone comes at once. When many people press “buy” at the same moment, it never sells more places than there are.</p><p class="meta">Private sector, remote</p></div>
+<div class="art" aria-hidden="true"><p>60 people, 12 places</p><div class="dots">{people.map((n) => <i class:list={{ in: served.has(n) }} />)}</div></div></article>
+</div></section>
+
+<section class="about wrap" id="about" aria-labelledby="h-about">
+<div class="story"><h2 id="h-about">How I got here</h2>
+<p class="lead">I learned software engineering at a vocational high school in Jakarta, started working in 2019, and finished my degree while I had the job.</p>
+<p>My first three years were spent on custom software for government and business clients, from the first meeting to the server it ran on. Some of those projects had stalled before I got them, and I finished them.</p>
+<p>After that I joined a software company as a senior backend developer. One year later I was leading the backend work, and helping the other developers grow.</p>
+<p>Since 2025 my work has been remote, for the private sector. I also build my own products through my company, PT Neksus Generasi Digital.</p></div>
+<div class="cv"><h3>Experience</h3><ol>
+<li><span>Since 2025</span><div><b>Backend software engineer</b>Private sector, remote</div></li>
+<li><span>2022 – 2025</span><div><b>Senior, then lead backend developer</b>Private sector, Jakarta</div></li>
+<li><span>2019 – 2022</span><div><b>Full stack web developer</b>PT FTF Globalindo, Bekasi</div></li></ol>
+<h3>Education</h3><ol><li><span>2020 – 2024</span><div><b>Informatics engineering</b>Universitas Indraprasta PGRI, Jakarta</div></li><li><span>2016 – 2019</span><div><b>Software engineering</b>SMK Negeri 24, Jakarta</div></li></ol>
+<h3>Tools I know well</h3><p>PHP, Laravel, Go, PostgreSQL, MySQL, Redis, Docker and Linux.</p></div>
+</section>
+
+<section class="more" id="earlier"><div class="wrap">
+<div><h2>Earlier work</h2><ul>{earlier.map(([name, what]) => <li><b>{name}</b>{what}</li>)}</ul></div>
+<div><h2>Free to use</h2><ul>{openSource.map(([name, what]) => <li><b><a href={`https://github.com/aldesrahim/${name}`}>{name}</a></b>{what}</li>)}</ul></div>
+</div></section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
+<h2 id="h-contact">Two ways to work with me</h2>
+<div class="ways"><div><h3>Your team needs a backend engineer</h3><p>I have worked remotely, led a backend team, and taken over code that others left behind. Tell me about the team and the hard part.</p><a class="btn" href="mailto:hi@aldes.dev?subject=A%20role%20on%20our%20team">Write about a role</a></div>
+<div><h3>You need something built</h3><p>Tell me what your people do by hand today, or which system is holding you back. My company takes on the whole project.</p><a class="btn" href="mailto:hi@aldes.dev?subject=A%20project">Write about a project</a></div></div>
+<p class="links"><a href="mailto:hi@aldes.dev">hi@aldes.dev</a> <a href="https://github.com/aldesrahim">GitHub</a> <a href="https://www.linkedin.com/in/aldesrahim">LinkedIn</a></p>
+</div></section>
+</Page>
+
+<script>
+  // Moves the edge between the screen and the drawing behind it. Without JavaScript the edge stays in the middle.
+  const slide = document.getElementById('slide') as HTMLInputElement;
+  const compare = document.getElementById('compare')!;
+  const move = () => {
+    compare.style.setProperty('--x', slide.value + '%');
+    slide.setAttribute('aria-valuetext', `${slide.value}% screen`);
+  };
+  if (matchMedia('(max-width: 44rem)').matches) slide.value = '18';
+  slide.hidden = false;
+  slide.addEventListener('input', move);
+  move();
+</script>
