@@ -49,7 +49,7 @@ a:hover{text-decoration-thickness:2px}
 .intro{grid-column:1/10}.intro .lead{margin:1.25rem 0 0}
 .unseen h3{margin-bottom:.9rem}.meta{color:#cdd2ff;margin:0}
 .ledger{grid-column:1/8}.chain{grid-column:8/13;margin-top:clamp(0rem,14vh,9rem)}.rush{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
-.cost{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
+.cost,.talk{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
 .art{color:var(--ink)}.ledger .art,.chain .art{margin-bottom:2rem}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:clamp(1rem,.8rem + .7vw,1.375rem)}
 th,td{padding:.85em 1.1em;text-align:left;font-weight:400}th:first-child{font-weight:600}
@@ -67,6 +67,10 @@ td{border-top:1px solid #d9dcf5}.sum td{background:var(--pale);border-top:3px do
 .cost .art p,.rush .art p{color:#fff;font-size:1.25rem;font-weight:600;margin-bottom:1rem}
 .dots{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(.3rem,.9vw,.75rem)}
 .dots i{aspect-ratio:1;border-radius:50%;border:2px solid #8d97ff}.dots .in{background:#fff;border-color:#fff}
+.talk ol{display:grid;gap:.75rem;justify-items:start}
+.talk .art li{max-width:min(26rem,85%);padding:.8rem 1.25rem;border-radius:20px 20px 20px 4px;background:#fff}
+.talk .art b{display:block;font-size:1rem;font-weight:600}
+.talk .art .app{justify-self:end;border:2px solid #aab2ff;border-radius:20px 20px 4px 20px;background:none;color:#fff}
 
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem clamp(3rem,8vw,8rem);padding-block:clamp(4.5rem,13vh,8.5rem)}
 .story h2{margin-bottom:1.5rem}
@@ -85,7 +89,7 @@ td{border-top:1px solid #d9dcf5}.sum td{background:var(--pale);border-top:3px do
 .btn{display:inline-block;margin-top:.5rem;padding:.85rem 1.5rem;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:var(--ink)}.btn:focus-visible{outline-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:0 2rem;margin:0}.links a{padding:.6rem 0}
 @media (max-width:60rem){
-.own,.klub .wrap,.about,.more .wrap,.rush,.cost{grid-template-columns:minmax(0,1fr)}
+.own,.klub .wrap,.about,.more .wrap,.rush,.cost,.talk{grid-template-columns:minmax(0,1fr)}
 .unseen>.wrap>*{grid-column:1/-1;margin-top:0}
 .pics .phone{right:3%;bottom:-24%}.klub .text{margin-top:3.5rem}
 }
